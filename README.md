@@ -56,8 +56,9 @@ that need a missing column are skipped.
 Dates accept ISO 8601 with or without a timezone
 (`2026-11-20`, `2026-11-20 08:15`,
 `2026-11-20T08:15:00Z`), plus day/month/year and
-month/day/year forms. A date with no timezone is read as
-UTC. Amounts accept a plain number, with an optional
+month/day/year forms. When both slash-date formats are valid, day/month/year
+wins: `10/11/2026` means 10 November 2026. Use `YYYY-MM-DD`
+to avoid ambiguity. A date with no timezone is read as UTC. Amounts accept a plain number, with an optional
 dollar sign and thousands commas. If an amount contains a comma, enclose the CSV field in double quotes, for example `"$1,200.00"`.
 
 ```csv
